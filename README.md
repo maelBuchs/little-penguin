@@ -16,5 +16,5 @@
 
 [Linux Kernel in a Nutshell](http://www.kroah.com/lkn/)
 
-
+[Create a misc device driver](https://subscription.packtpub.com/book/cloud-and-networking/9781801079518/2/ch02lvl1sec05/understanding-the-device-basics)
 
