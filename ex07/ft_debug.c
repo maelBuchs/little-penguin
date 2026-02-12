@@ -1,4 +1,4 @@
-TODO - Add mutex to secure read/write
+
 
 
 #include <linux/debugfs.h>
@@ -8,6 +8,7 @@ TODO - Add mutex to secure read/write
 #include <linux/init.h> 
 #include <linux/jiffies.h>
 #include <linux/mutex.h>
+#include <linux/delay.h>
 
 #define LOGIN "mbuchs"
 #define LOGIN_SIZE 6
@@ -42,7 +43,6 @@ struct foo_context {
 
 
 struct dentry *dirDentry;
-
 
 static int __init ft_debug_init(void)
 {
@@ -79,12 +79,11 @@ static int __init ft_debug_init(void)
 	}
 	foo_context.buffer = kmalloc(PAGE_SIZE, GFP_KERNEL);
 	if (!foo_context.buffer){
-		pr_err("Fail !\nUnable to create 'foo' file: %ld\n", PTR_ERR(fileDentry));
 		debugfs_remove_recursive(dirDentry);
-		return PTR_ERR(fileDentry);
+		return -ENOMEM;
 	}
 	
-	//DEFINE_MUTEX(foo_contextlock);
+	mutex_init(&foo_context.lock);
 
 	printk(KERN_INFO "Succes !\n");
 	return 0;
@@ -132,22 +131,31 @@ static ssize_t jiffies_read(struct file *filp, char __user *ubuf, size_t count, 
 static ssize_t foo_read(struct file *filp, char __user *ubuf, size_t count, loff_t *off)
 {
 	// Read stored data (foo_context.buffer)
+	mutex_lock(&foo_context.lock);
 	pr_notice("Reading foo...");
-	return simple_read_from_buffer(ubuf, count, off, foo_context.buffer, foo_context.data_len);
+	ssize_t ret = simple_read_from_buffer(ubuf, count, off, foo_context.buffer, foo_context.data_len);
+	mutex_unlock(&foo_context.lock);
+	return ret;
 }
 
 static ssize_t foo_write(struct file *filp, const char __user *ubuf, size_t count, loff_t *off)
 {
 	// Write data to foo_context.buffer
+	mutex_lock(&foo_context.lock);
 	if (count > PAGE_SIZE || copy_from_user(foo_context.buffer, ubuf, count))
+	{
+		mutex_unlock(&foo_context.lock);
 		return -EFAULT;
+	}
 	foo_context.data_len = count;
+	mutex_unlock(&foo_context.lock);
 	return count;
 }
+
 static void __exit ft_debug_exit(void)
 {
 	kfree(foo_context.buffer);
-
+	mutex_destroy(&foo_context.lock);
 	debugfs_remove_recursive(dirDentry);
 	printk(KERN_INFO "Cleaning up module.\n");
 }
