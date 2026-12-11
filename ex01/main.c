@@ -5,7 +5,7 @@
 
 static int __init hello_init(void)
 {
-  printk(KERN_INFO "Hello, world!\n");
+  printk(KERN_INFO "Hello world!\n");
   return 0;
 }
 

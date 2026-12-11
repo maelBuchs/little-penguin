@@ -1,0 +1,14 @@
+total 0
+-rw-r--r-- 1 root root 0 Dec 11 13:27 foo
+-rw-rw-rw- 1 root root 0 Dec 11 13:27 id
+-r--r--r-- 1 root root 0 Dec 11 13:27 jiffies
+mbuchs
+-su: echo: write error: Invalid argument
+ret=0
+4303016615
+4303017690
+-su: echo: write error: Invalid argument
+bash: line 1: /sys/kernel/debug/fortytwo/foo: Permission denied
+hello
+hello
+ls: cannot access '/sys/kernel/debug/fortytwo': No such file or directory

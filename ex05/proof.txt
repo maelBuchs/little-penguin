@@ -1,0 +1,5 @@
+crw-rw-rw- 1 root root 10, 259 Dec 11 13:33 /dev/fortytwo
+mbuchs
+-su: echo: write error: Invalid argument
+ret=0
+ls: cannot access '/dev/fortytwo': No such file or directory

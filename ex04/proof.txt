@@ -1,0 +1,7 @@
+>>> débranche/rebranche un clavier USB dans les 20 s
+hello_keyboard         12288  0
+[Fri Dec 11 13:30:55 2026] hid-generic 0003:413C:2113.0006: input,hidraw1: USB HID v1.11 Keyboard [Dell KB216 Wired Keyboard] on usb-0000:00:06.0-2/input0
+[Fri Dec 11 13:30:55 2026] input: Dell KB216 Wired Keyboard System Control as /devices/pci0000:00/0000:00:06.0/usb2/2-2/2-2:1.1/0003:413C:2113.0007/input/input14
+[Fri Dec 11 13:30:55 2026] input: Dell KB216 Wired Keyboard Consumer Control as /devices/pci0000:00/0000:00:06.0/usb2/2-2/2-2:1.1/0003:413C:2113.0007/input/input15
+[Fri Dec 11 13:30:55 2026] hid-generic 0003:413C:2113.0007: input,hidraw2: USB HID v1.11 Device [Dell KB216 Wired Keyboard] on usb-0000:00:06.0-2/input1
+[Fri Dec 11 13:30:55 2026] Hello world!

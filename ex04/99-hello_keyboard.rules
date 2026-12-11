@@ -1,1 +1,2 @@
-ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_interface", ATTRS{bInterfaceClass}=="03", ATTRS{bInterfaceSubClass}=="01", ATTRS{bInterfaceProtocol}=="01", RUN+="/bin/sh -c '/sbin/modprobe hello_keyboard; echo %k > /sys/bus/usb/drivers/usbhid/unbind; echo %k > /sys/bus/usb/drivers/hello_keyboard/bind'"
+# Load hello_keyboard when a USB HID boot keyboard (class 3, subclass 1, protocol 1) is plugged in
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_interface", ENV{INTERFACE}=="3/1/1", RUN+="/sbin/modprobe hello_keyboard"
