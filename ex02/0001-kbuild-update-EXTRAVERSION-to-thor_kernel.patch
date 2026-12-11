@@ -1,7 +1,11 @@
-From e642b9594f705561d57b8ae506165d108a8b17a0 Mon Sep 17 00:00:00 2001
+From e226d909b6ace94f14b9761166fc8bfaddc6d4ff Mon Sep 17 00:00:00 2001
 From: Mael Buchs <mael@buchs.fr>
-Date: Fri, 9 Jan 2026 18:39:07 +0100
+Date: Fri, 11 Dec 2026 10:51:19 +0100
 Subject: [PATCH] kbuild: update EXTRAVERSION to -thor_kernel
+
+Set EXTRAVERSION to -thor_kernel so the running kernel reports it in
+its version string (uname -r and the boot log), which makes it easy to
+tell this custom build apart from stock kernels.
 
 Signed-off-by: Mael Buchs <mael@buchs.fr>
 ---
