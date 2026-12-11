@@ -1,22 +1,21 @@
-
-#include <linux/module.h>
+// SPDX-License-Identifier: GPL-2.0
+#include <linux/init.h>
 #include <linux/kernel.h>
-#include <linux/init.h> 
+#include <linux/module.h>
 
 static int __init hello_init(void)
 {
-  printk(KERN_INFO "Hello world!\n");
-  return 0;
+	pr_info("Hello world!\n");
+	return 0;
 }
 
 static void __exit hello_exit(void)
 {
-  printk(KERN_INFO "Cleaning up module.\n");
+	pr_info("Cleaning up module.\n");
 }
 
 module_init(hello_init);
 module_exit(hello_exit);
 
 MODULE_LICENSE("GPL");
-MODULE_DESCRIPTION("Ex01 : Hello World Module");
-
+MODULE_DESCRIPTION("Ex01: Hello World module");

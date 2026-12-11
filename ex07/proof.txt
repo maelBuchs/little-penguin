@@ -1,3 +1,22 @@
+cd /home/mbuchs/little-penguin/ex07 && export LC_ALL=C
+mountpoint -q /sys/kernel/debug || mount -t debugfs none /sys/kernel/debug
+chmod 755 /sys/kernel/debug
+D=/sys/kernel/debug/fortytwo
+{
+insmod /home/mbuchs/little-penguin/ex07/ft_debug.ko
+ls -l $D
+cat $D/id
+echo 123 > $D/id
+echo -n mbuchs > $D/id; echo "ret=$?"
+cat $D/jiffies; sleep 1; cat $D/jiffies
+echo 1 > $D/jiffies
+su mbuchs -c "echo test > $D/foo"
+echo hello > $D/foo
+su mbuchs -c "cat $D/foo"
+rmmod ft_debug
+ls $D
+} 2>&1 | tee proof.txt
+
 total 0
 -rw-r--r-- 1 root root 0 Dec 11 13:27 foo
 -rw-rw-rw- 1 root root 0 Dec 11 13:27 id

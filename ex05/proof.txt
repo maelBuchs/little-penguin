@@ -1,4 +1,6 @@
-crw-rw-rw- 1 root root 10, 259 Dec 11 13:33 /dev/fortytwo
+{ insmod /home/mbuchs/little-penguin/ex05/ft_drv.ko; ls -l /dev/fortytwo; cat /dev/fortytwo; echo 123 > /dev/fortytwo; echo -n mbuchs > /dev/fortytwo; echo "ret=$?"; rmmod ft_drv; ls /dev/fortytwo; } 2>&1 | tee proof.txt
+
+crw-rw-rw- 1 root root 10, 259 Dec 11 13:38 /dev/fortytwo
 mbuchs
 -su: echo: write error: Invalid argument
 ret=0

@@ -1,83 +1,71 @@
-#include <linux/miscdevice.h>
+// SPDX-License-Identifier: GPL-2.0
 #include <linux/fs.h>
-#include <linux/module.h>
+#include <linux/init.h>
 #include <linux/kernel.h>
-#include <linux/init.h> 
+#include <linux/miscdevice.h>
+#include <linux/module.h>
+#include <linux/string.h>
+#include <linux/uaccess.h>
 
-#define LOGIN "mbuchs"
-#define LOGIN_SIZE 6
+#define LOGIN		"mbuchs"
+#define LOGIN_SIZE	(sizeof(LOGIN) - 1)
 
-static ssize_t ft_read(struct file *filp, char __user *ubuf, size_t count, loff_t *off);
-static ssize_t ft_write(struct file *filp, const char __user *ubuf, size_t count, loff_t *off);
+static ssize_t ft_read(struct file *filp, char __user *ubuf, size_t count,
+		       loff_t *off)
+{
+	return simple_read_from_buffer(ubuf, count, off, LOGIN "\n",
+				       LOGIN_SIZE + 1);
+}
 
-struct file_operations ft_fops = {
+static ssize_t ft_write(struct file *filp, const char __user *ubuf,
+			size_t count, loff_t *off)
+{
+	char buffer[LOGIN_SIZE + 1];
+
+	if (count != LOGIN_SIZE && count != LOGIN_SIZE + 1)
+		return -EINVAL;
+	if (copy_from_user(buffer, ubuf, count))
+		return -EFAULT;
+	if (count == LOGIN_SIZE + 1 && buffer[LOGIN_SIZE] != '\n')
+		return -EINVAL;
+	if (memcmp(buffer, LOGIN, LOGIN_SIZE))
+		return -EINVAL;
+	return count;
+}
+
+static const struct file_operations ft_fops = {
+	.owner = THIS_MODULE,
 	.read = ft_read,
-	.write = ft_write
+	.write = ft_write,
 };
 
 static struct miscdevice ft_dev = {
 	.minor = MISC_DYNAMIC_MINOR,
 	.name = "fortytwo",
 	.mode = 0666,
-	.fops = &ft_fops
+	.fops = &ft_fops,
 };
 
-
-
-static int __init ftdrv_init(void)
+static int __init ft_init(void)
 {
-	printk(KERN_INFO "Init /dev/fortytwo device driver\n");
-
 	int ret;
-	struct device *dev;
 
 	ret = misc_register(&ft_dev);
-	if (ret !=0){
-		pr_notice("misc device registration failed, aborting\n");
-		return ret;
-	}
-	dev = ft_dev.this_device;
-	pr_info("ft_driver (major # 10), minor # %d,\n dev node is /dev/%s\n",ft_dev.minor, ft_dev.name);
-	dev_info(dev, "sample dev_info(): minor # %d\n", ft_dev.minor);
-	return 0;
+	if (ret)
+		pr_err("misc device registration failed: %d\n", ret);
+	else
+		pr_info("/dev/fortytwo registered (minor %d)\n", ft_dev.minor);
+	return ret;
 }
 
-static ssize_t ft_read(struct file *filp, char __user *ubuf, size_t count, loff_t *off)
-{
-	char buffer[LOGIN_SIZE + 2] = {"mbuchs\n"} ;
-	return simple_read_from_buffer(ubuf, count, off, buffer, strlen(buffer));
-}
-
-static ssize_t ft_write(struct file *filp, const char __user *ubuf, size_t count, loff_t *off){
-	char buffer[LOGIN_SIZE + 2];
-	
-	if(count != LOGIN_SIZE && count != LOGIN_SIZE + 1)
-	{
-		pr_err("invalid size\n");
-		return -EINVAL;
-	}
-	if (copy_from_user(buffer, ubuf, count))
-		return -EFAULT;
-	if (count == 7 && buffer[LOGIN_SIZE] && buffer[LOGIN_SIZE] != '\n')
-		return -EINVAL;
-	buffer[LOGIN_SIZE] = 0;
-	if (strcmp(LOGIN, buffer))
-	{	
-		pr_err("invalid content\n");
-		return -EINVAL;
-	}
-	return count;
-}
-
-static void __exit ftdrv_exit(void)
+static void __exit ft_exit(void)
 {
 	misc_deregister(&ft_dev);
-	printk(KERN_INFO "Cleaning up module.\n");
+	pr_info("Cleaning up module.\n");
 }
 
-module_init(ftdrv_init);
-module_exit(ftdrv_exit);
+module_init(ft_init);
+module_exit(ft_exit);
 
 MODULE_LICENSE("GPL");
-MODULE_DESCRIPTION("Ex05 : Misc Char");
-
+MODULE_DESCRIPTION("Ex05: misc character device /dev/fortytwo");

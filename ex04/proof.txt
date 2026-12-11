@@ -1,3 +1,16 @@
+cd /home/mbuchs/little-penguin/ex04 && export LC_ALL=C
+make install
+cp 99-hello_keyboard.rules /etc/udev/rules.d/
+udevadm control --reload
+rmmod hello_keyboard 2>/dev/null
+{
+lsmod | grep hello_keyboard
+echo ">>> débranche/rebranche un clavier USB dans les 20 s"
+sleep 20
+lsmod | grep hello_keyboard
+dmesg -T | tail -5
+} 2>&1 | tee proof.txt
+
 >>> débranche/rebranche un clavier USB dans les 20 s
 hello_keyboard         12288  0
 [Fri Dec 11 13:30:55 2026] hid-generic 0003:413C:2113.0006: input,hidraw1: USB HID v1.11 Keyboard [Dell KB216 Wired Keyboard] on usb-0000:00:06.0-2/input0
