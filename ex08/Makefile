@@ -1,15 +1,11 @@
 obj-m += myfd.o
 
+KDIR ?= /lib/modules/$(shell uname -r)/build
+
 all:
-	$(MAKE) -C /lib/modules/$(shell uname -r)/build M=$(PWD) modules
-
-install:
-	sudo mkdir -p /lib/modules/$(uname -r)/kernel/drivers/usb
-	sudo cp hello_keyboard.ko /lib/modules/$(uname -r)/kernel/drivers/usb/
-
-clang: all
-	python3 /usr/src/linux/scripts/clang-tools/gen_compile_commands.py
+	$(MAKE) -C $(KDIR) M=$(CURDIR) modules
 
 clean:
-	$(MAKE) -C /lib/modules/$(shell uname -r)/build M=$(PWD) clean
+	$(MAKE) -C $(KDIR) M=$(CURDIR) clean
 
+.PHONY: all clean

@@ -16,18 +16,16 @@ static const struct usb_device_id hell_key_table[] = {
 
 
 
-static int hell_key_probe(struct usb_interface *interface, const struct usb_device_id *id)
-{
+static int hell_key_probe(struct usb_interface *interface, const struct usb_device_id *id){
 	struct usb_device *udev = interface_to_usbdev(interface);
 
-	printk(KERN_INFO "Hello, keyboard %s!\n", udev->product);
+	pr_info("Hello, keyboard %s!\n", udev->product);
 	return 0;
 }
 
 
 
-static void hell_key_disconnect(struct usb_interface *intf)
-{
+static void hell_key_disconnect(struct usb_interface *intf){
 	printk(KERN_INFO "Cleaning up module.\n");
 }
 

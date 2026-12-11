@@ -1,13 +1,12 @@
-
 obj-m += hello_keyboard.o
+KDIR ?= /lib/modules/$(shell uname -r)/build
 
 all:
-	$(MAKE) -C /lib/modules/$(shell uname -r)/build M=$(PWD) modules
+	$(MAKE) -C $(KDIR) M=$(PWD) modules
 
 install:
-	sudo mkdir -p /lib/modules/$(uname -r)/kernel/drivers/usb
-	sudo cp hello_keyboard.ko /lib/modules/$(uname -r)/kernel/drivers/usb/
+	$(MAKE) -C $(KDIR) M=$(PWD) modules_install
+	depmod -a
 
 clean:
-	$(MAKE) -C /lib/modules/$(shell uname -r)/build M=$(PWD) clean
-
+	$(MAKE) -C $(KDIR) M=$(PWD) clean
